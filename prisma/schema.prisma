@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Request {
+  id        Int      @id @default(autoincrement())
+  title     String
+  summary   String
+  category  String
+  status    String   @default("open")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  replies   Reply[]
+
+  @@index([category])
+  @@index([status])
+}
+
+model Reply {
+  id        Int      @id @default(autoincrement())
+  requestId Int
+  message   String
+  createdAt DateTime @default(now())
+
+  request Request @relation(fields: [requestId], references: [id])
+
+  @@index([requestId])
+}

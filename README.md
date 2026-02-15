@@ -1,5 +1,26 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Local SQLite (Dev)
+
+Create `.env` and apply migrations:
+
+```bash
+cp .env.example .env
+npx prisma migrate dev --name init
+```
+
+Generate client (optional, `migrate dev` already runs it):
+
+```bash
+npx prisma generate
+```
+
+The database file will be created at `prisma/dev.db`.
+
+## Development Workflow
+
+This project uses TDD during development.
+
 ## Getting Started
 
 First, run the development server:
